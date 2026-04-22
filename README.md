@@ -123,3 +123,39 @@ Logs are collected in:
 - Create detection rules
 - Automate response (SOAR)
 
+## Setup Summary
+
+## Attack Analysis
+
+### Brute Force Attempts
+Multiple login attempts were observed from the same IP address targeting different usernames.
+
+**Detection (KQL):**
+kql
+Cowrie_CL
+| summarize count() by src_ip_s
+| order by count_ desc
+
+## Insight
+This behaviour indicates a brute-force attack where an attacker tries multiple credentials. 
+This aligns with MITRE ATT&CK techniques T1110 (Brute Force)
+
+## Detection & Alerting (Microsoft Sentinel)
+
+### Example Detection Rule: Brute Force Activity
+
+**Detection (KQL):**
+```kql
+Cowrie_CL
+| summarize count() by src_ip_s
+| where count_ > 10
+```
+
+**Description:**
+Triggers an alert when an IP address generates more than 10 login attempts, indicating potential brute-force activity.
+
+**MITRE ATT&CK Mapping:**
+- T1110 – Brute Force
+
+**Response:**
+This alert would be investigated in Microsoft Sentinel, where an incident is created and analyzed by SOC analysts. Further actions may include blocking the IP or monitoring for continued activity.
